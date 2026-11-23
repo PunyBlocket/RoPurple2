@@ -70,7 +70,9 @@
     animation: brilho 7s ease-in-out infinite alternate; filter: drop-shadow(0 6px 40px color-mix(in srgb, var(--accent) 35%, transparent)); }
   @keyframes brilho { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
-  #legenda { min-height: 1.6em; font: 500 clamp(1rem, 2.6vw, 1.35rem)/1.4 var(--mono); color: var(--luz); }
+  #legenda { min-height: 1.6em; max-width: min(900px, 92vw); white-space: pre-line; font: 500 clamp(1rem, 2.6vw, 1.35rem)/1.4 var(--mono); color: var(--luz);
+    opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+  #legenda.on { opacity: 1; transform: none; }
 
   .lede { max-width: 680px; padding: clamp(20px, 3.4vw, 28px); text-align: left; }
   .lede p { font-size: clamp(.95rem, 2vw, 1.05rem); line-height: 1.65; color: rgba(255,255,255,.82); }
@@ -161,7 +163,7 @@
 <main id="site">
   <section class="hero">
     <h1 class="rv" id="titulo" style="--i:0"></h1>
-    <p id="legenda" class="rv" style="--i:1" aria-live="polite"></p>
+    <p id="legenda" aria-live="polite"></p>
     <div class="glass shine lede rv" id="subtitulo" style="--i:2"></div>
     <button class="btn rv" id="btnDownloads" type="button" aria-haspopup="dialog" style="--i:3">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>
@@ -217,6 +219,7 @@
     cor_destaque3: "#43289a",
     cor_luz: "#7db4ff",
     cor_nos: "#4aa3ff",
+    nos_velocidade: 1,               // opcional: 1 = padrão, 2 = o dobro, 0.5 = metade
     pasta_arquivos: "arquivos",
     repositorio: { usuario: "", repo: "", branch: "main" }
   };
@@ -470,24 +473,12 @@
     return m;
   }
 
-  var digitarTimer = null;
-  function digitar(el, texto) {
-    clearInterval(digitarTimer);
-    var no = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : el.insertBefore(document.createTextNode(""), el.firstChild);
-    if (reduzir) { no.nodeValue = texto; return; }
-    var i = 0; no.nodeValue = "";
-    digitarTimer = setInterval(function () {
-      i++; no.nodeValue = texto.slice(0, i);
-      if (i >= texto.length) clearInterval(digitarTimer);
-    }, 32);
-  }
-
   var legendaAtual = -2;
   function tick() {
     var lista = Array.isArray(cfg.legendas) ? cfg.legendas.filter(function (l) { return l && l.texto; }) : [];
     var el = $("legenda");
     el.hidden = !lista.length;
-    if (!lista.length) return;
+    if (!lista.length) { el.classList.remove("on"); return; }
 
     var intervalo = Number(cfg.legendas_intervalo_segundos) > 0 ? Number(cfg.legendas_intervalo_segundos) : 4;
     var comTempo = lista.every(function (l) { return typeof l.inicio === "number"; });
@@ -505,8 +496,12 @@
 
     if (idx !== legendaAtual) {
       legendaAtual = idx;
-      if (idx < 0) { clearInterval(digitarTimer); if (el.firstChild && el.firstChild.nodeType === 3) el.firstChild.nodeValue = ""; return; }
-      digitar(el, lista[idx].texto);
+      if (idx < 0) { el.classList.remove("on"); return; }
+      el.classList.remove("on");
+      setTimeout(function () {
+        if (legendaAtual !== idx) return;
+        el.textContent = lista[idx].texto; el.classList.add("on");
+      }, el.textContent ? 220 : 0);
     }
   }
 
@@ -635,7 +630,8 @@
     var c = $("fx"), x = c.getContext("2d"), W = 0, H = 0, pts = [], mx = -9999, my = -9999, raf = 0, ultimo = 0;
 
     function novo() {
-      return { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, r: Math.random() * 1.4 + .4 };
+      var a = Math.random() * 6.2832, s = .25 + Math.random() * .55;   // px por quadro a 60 fps (cerca de 15 a 48 px/s)
+      return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: Math.random() * 1.4 + .4 };
     }
 
     function medir() {
@@ -651,7 +647,7 @@
 
     function quadro(t) {
       raf = requestAnimationFrame(quadro);
-      var k = ultimo ? Math.min(t - ultimo, 64) / 16.667 : 1;   // velocidade por tempo, igual em qualquer taxa de quadros
+      var k = (ultimo ? Math.min(t - ultimo, 64) / 16.667 : 1) * (Number(cfg.nos_velocidade) > 0 ? Number(cfg.nos_velocidade) : 1);   // velocidade por tempo, igual em qualquer taxa de quadros
       ultimo = t;
       var cor = corNos;
       x.clearRect(0, 0, W, H);
