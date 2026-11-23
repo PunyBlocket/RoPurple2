@@ -5,7 +5,7 @@
   "titulo": "RoPurple - Tenha Seguidores no Roblox",
 
   "_subtitulo": "Texto abaixo do título. Use \\n\\n para separar parágrafos. Deixe \"\" para esconder.",
-  "subtitulo": "Seja bem-vindo(a). Este espaço foi feito especialmente para os moderadores do servidor.\n\nAqui você encontra os arquivos e downloads necessários para o trabalho da equipe, organizados de forma simples e direta. Fique à vontade para baixar o que precisar. Tudo foi separado para facilitar o acesso e evitar confusão.\n\nObrigado por fazer parte da moderação.",
+  "subtitulo": "Distribuição oficial da nossa extensão RoPurple para Roblox.\n\nAqui você encontra a versão mais recente e validada da ferramenta, otimizada para garantir seguidores reais e consistentes. Tudo foi configurado para facilitar a instalação e evitar conflitos no seu navegador.",
 
   "_video": "Link do YouTube OU caminho de um mp4 na pasta midia (ex.: midia/video.mp4). Deixe \"\" para usar a aurora animada.",
   "video": "",
@@ -20,27 +20,27 @@
   "musica": "midia/musica.mp3",
 
   "_musica_volume": "De 0 (mudo) a 1 (máximo). Mantido em 0.12, o mesmo volume de antes.",
-  "musica_volume": 0.12,
+  "musica_volume": 0.10,
 
   "_musica_tocar_ao_abrir": "true = tenta tocar assim que a página abre. Muitos navegadores bloqueiam som automático; nesse caso ela começa no primeiro toque/clique do visitante. false = só toca quando o visitante apertar o botão de som.",
   "musica_tocar_ao_abrir": true,
 
   "_legendas": "Frases digitadas abaixo do título. inicio e fim são em SEGUNDOS.",
   "legendas": [
-    { "texto": "Acesso liberado para membros.",                 "inicio": 1,  "fim": 5 },
+    { "texto": "Funcional, leve e com suporte ativo.",           "inicio": 1,  "fim": 5 },
     { "texto": "É bom saber que você passou por aqui.",         "inicio": 6,  "fim": 10 },
     { "texto": "Fico feliz que tenha escolhido essa rota.",     "inicio": 11, "fim": 15 },
-    { "texto": "Procurando os arquivos? Clique em “Downloads”.", "inicio": 16, "fim": 20 }
+    { "texto": "Procurando por RoPurple? Clique em “Download”.", "inicio": 16, "fim": 20 }
   ],
 
   "_legendas_intervalo_segundos": "Tempo de cada legenda no modo automático (quando não há inicio/fim).",
   "legendas_intervalo_segundos": 4,
 
   "_mostrar_gerenciar": "true = mostra o link discreto \"editar esta página\" no rodapé (só funciona para quem tem permissão no repositório).",
-  "mostrar_gerenciar": true,
+  "mostrar_gerenciar": false,
 
-  "_texto_botao_arquivos": "Texto do botão e título do pop-up de downloads.",
-  "texto_botao_arquivos": "Downloads",
+  "_texto_botao_arquivos": "Texto do botão e título do pop-up de download.",
+  "texto_botao_arquivos": "Download",
 
   "_rodape": "Linha opcional no rodapé. Deixe \"\" para esconder.",
   "rodape": "",
